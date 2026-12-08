@@ -2226,6 +2226,8 @@ function pendingReimb(b){
   // Paid by Xu Hui herself, or with one of her bank cards → it is not someone else's money waiting to be paid back
   if(b.person==='徐慧'||/^徐慧/.test(b.person||''))return false;
   if(['WIO','FAB','NBD'].includes(normPay(b.payment)))return false;
+  // Paid from the petty cash a holder was given (e.g. Lily) → comes out of that petty balance, nothing to reimburse
+  if(isPettyPay(b.payment)&&PETTY_HOLDERS.includes(pettyOwner(b)))return false;
   return true;
 }
 /* Does this expense come out of one of Xu Hui's accounts? */
